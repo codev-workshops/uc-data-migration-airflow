@@ -35,3 +35,7 @@ Go to Admin -> Connections and Edit "postgres_default" set this values (equivale
 - Password : postgres
 
 Enjoy!
+
+## SAS macro migration DAGs
+
+`dags/` contains Airflow 2.0 replacements for four SAS utility macros (`sas_export_csv`, `sas_subset_data`, `sas_compare`, `sas_dedup_string`). See [ETL_MIGRATION_NOTES.md](ETL_MIGRATION_NOTES.md) for the mapping, configuration and validation details.
