@@ -193,7 +193,7 @@ class SasPythonOperator(_SysparmFilterMixin, PythonOperator):
 def _bash_command(program, command_builder):
     # Always exit 0 and report SAS's return code on the last stdout line, which
     # BashOperator pushes to XCom; the group gate decides whether to abort.
-    status_fmt = '{"return_code": %s, "log": %s}\\n'
+    status_fmt = '\\n{"return_code": %s, "log": %s}\\n'
     return "%s\nrc=$?\nprintf %s \"$rc\" %s\n" % (
         command_builder(program),
         shlex.quote(status_fmt),
@@ -260,7 +260,7 @@ def program_status(task_id, program, context):
     state = task_state(task_id, context)
     status = _parse_status(context["ti"].xcom_pull(task_ids=task_id)) or {}
     return_code = status.get("return_code")
-    if return_code is None and state == State.FAILED:
+    if return_code is None and state in (State.SUCCESS, State.FAILED):
         return_code = -1
     return {
         "program": program["program"],
